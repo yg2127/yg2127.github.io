@@ -5,7 +5,7 @@ layout: page
   <header class="c-article__header">
     <h1 class="c-article__title">{% if page.series and page.series_order %}<span class="article-series-number">{{ page.series_order }}.</span> {% endif %}{{ page.title }}</h1>
     <p class="article-kind"{% if page.kind == 'article' and page.status == nil %} hidden{% endif %}>{% case page.kind %}{% when 'note' %}<a href="{{ '/notes/' | relative_url }}">짧은 노트</a>{% when 'reflection' %}회고{% else %}해설글{% endcase %}{% if page.status %} · {{ page.status }}{% endif %}</p>
-    <p class="c-article__time">작성 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time> · {% include reading_time.html %}{% if page.last_modified_at %}<span class="article-modified">수정 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%Y.%m.%d" }}</time></span>{% endif %}</p>
+    <p class="c-article__time">작성 <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y.%m.%d" }}</time> · {% include reading_time.html %} · <span class="article-views" data-pageview-count data-page-path="{{ page.url | relative_url | escape }}">조회수 —</span>{% if page.last_modified_at %}<span class="article-modified">수정 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%Y.%m.%d" }}</time></span>{% endif %}</p>
     {% if page.update_note %}<p class="article-update-note">{{ page.update_note }}</p>{% endif %}
   </header>
   {% if page.tags.size > 0 %}

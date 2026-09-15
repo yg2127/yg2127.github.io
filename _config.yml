@@ -12,6 +12,11 @@ lang: ko-KR
 timezone: Asia/Seoul
 url: "https://yg2127.github.io" # the base hostname & protocol for your site
 
+# Public GoatCounter site code (not an API token). Leave blank until the
+# GoatCounter site is created and its public visitor counter is enabled.
+pageviews:
+  goatcounter_code: "yg2127"
+
 
 
 # Build settings

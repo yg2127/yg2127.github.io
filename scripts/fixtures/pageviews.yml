@@ -1,0 +1,3 @@
+# Test-only public site code. Never use this fixture for deployment.
+pageviews:
+  goatcounter_code: pageviews-fixture

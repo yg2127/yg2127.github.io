@@ -1,13 +1,41 @@
 ---
 layout: page
 ---
-<section class="c-archives">
+{% assign is_paper_review = false %}
+{% if page.category == 'Paper Review' %}{% assign is_paper_review = true %}{% endif %}
+<section class="c-archives" data-stack-browser data-stack-category="{{ page.category | escape }}"{% if is_paper_review %} data-stack-default-sort="chronological"{% endif %}>
   <p class="c-stack__back"><a href="{{ '/stack/' | relative_url }}">← Stack</a></p>
   <h1 class="c-archives__year">{{ page.title }}</h1>
   {% if page.description %}<p class="c-stack__intro">{{ page.description }}</p>{% endif %}
-  {% if content != '' %}<div class="topic-guide">{{ content }}</div>{% endif %}
   {% assign posts = site.categories[page.category] %}
   {% if posts %}
+  <div class="record-toolbar stack-toolbar" data-stack-toolbar hidden>
+    <span class="stack-toolbar__count">{{ posts.size }}편</span>
+    <label class="record-sort" for="stack-sort">정렬:
+      <select id="stack-sort" data-stack-sort>
+        {% if is_paper_review %}<option value="chronological">시대순 (논문 공개일)</option>{% else %}<option value="recommended">추천(학습) 순서</option>{% endif %}
+        <option value="newest">{% if is_paper_review %}최신 글 순{% else %}최신 순{% endif %}</option>
+        <option value="oldest">{% if is_paper_review %}오래된 글 순{% else %}오래된 순{% endif %}</option>
+        <option value="views" disabled>조회수 높은 순{% if site.pageviews.goatcounter_code == '' %} · 준비 중{% endif %}</option>
+      </select>
+    </label>
+    <p class="stack-sort-status" data-stack-sort-status role="status" aria-live="polite"></p>
+  </div>
+  {% if is_paper_review %}<p class="stack-sort-note">시대순은 확인 가능한 논문 공개 시점(대부분 arXiv 첫 등록일, FFDP는 CVPR 출간 월)을 기준으로 합니다. 최신·오래된 글 순은 이 블로그의 작성일 기준이며, 확인된 연도·월만 있는 논문은 그 범위까지만 표기합니다.</p>{% endif %}
+  {% if content != '' %}<div class="topic-guide">{{ content }}</div>{% endif %}
+  <div data-stack-grouped>
+  {% if is_paper_review %}
+    {% assign dated_posts = posts | where_exp: 'p', 'p.paper_publication_at != nil' %}
+    {% assign publication_dates = dated_posts | map: 'paper_publication_at' | uniq | sort %}
+    <ul class="c-archives__list stack-chronology">
+    {% for publication_date in publication_dates %}
+      {% assign publication_group = dated_posts | where: 'paper_publication_at', publication_date | sort: 'series_order' %}
+      {% for entry in publication_group %}{% include record.html entry=entry show_views=true show_paper_publication=true %}{% endfor %}
+    {% endfor %}
+    {% assign undated_posts = posts | where_exp: 'p', 'p.paper_publication_at == nil' %}
+    {% for entry in undated_posts %}{% include record.html entry=entry show_views=true show_paper_publication=true %}{% endfor %}
+    </ul>
+  {% else %}
   {% assign posts = posts | sort: 'date' %}
   {% assign subcats = posts | map: 'subcategory' | uniq %}
   {% for subcat in subcats %}
@@ -23,5 +51,10 @@ layout: page
   {% if nosub.size > 0 %}
   {% include stack_records.html entries=nosub %}
   {% endif %}
+  {% endif %}
+  </div>
+  <div class="stack-flat" data-stack-flat hidden>
+    <ul class="c-archives__list" data-stack-flat-list></ul>
+  </div>
   {% endif %}
 </section>

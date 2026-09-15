@@ -16,6 +16,15 @@
 .record-filters button[aria-pressed='true'] { color: $c-accent__blue; border-bottom-color: $c-accent__blue; }
 .record-sort { display: flex; gap: .5rem; align-items: baseline; font-size: 1.2rem; color: $c-base__00; }
 .record-sort select { font: inherit; font-size: 1.3rem; border: 0; padding: .4rem 0; color: $c-base__01; background: white; cursor: pointer; }
+.stack-toolbar { align-items: center; gap: .6rem 1.2rem; padding: .5rem 0; border-bottom: 1px solid $c-base__1; }
+.stack-toolbar__count { margin-right: auto; color: $c-base__00; font-size: 1.2rem; white-space: nowrap; }
+.stack-toolbar .record-sort { margin-left: auto; align-items: center; gap: .5rem; color: $c-base__00; font-size: 1.2rem; font-weight: 400; white-space: nowrap; }
+.stack-toolbar .record-sort select { min-height: 3.6rem; max-width: 100%; border: 1px solid $c-base__1; border-radius: .4rem; padding: .5rem .7rem; background: white; color: $c-base__02; font-size: 1.3rem; font-weight: 500; }
+.stack-toolbar .record-sort select:hover { border-color: $c-base__00; }
+.stack-toolbar .record-sort select:focus-visible { border-color: $c-accent__blue; outline-offset: 2px; }
+.stack-sort-status { flex-basis: 100%; margin: 0; color: $c-base__00; font-size: 1.2rem; line-height: 1.6; }
+.stack-sort-status:empty { display: none; }
+.stack-sort-note { margin: .8rem 0 1.8rem; color: $c-base__01; font-size: 1.3rem; line-height: 1.6; }
 .search-status { font-size: 1.3rem; color: $c-base__00; line-height: 1.6; margin: 1.5rem 0 2.8rem; }
 .search-status:empty { margin-top: 0; }
 .record-year { margin-bottom: 4rem; }
@@ -24,7 +33,14 @@
 .record__body h3 { overflow-wrap: anywhere; }
 .record__body h3 a { display: inline; }
 .record__body .record__description { font-size: 1.5rem; color: gray; margin-top: .5rem; line-height: 1.6; }
+.record__paper-publication { margin: .5rem 0 0; color: $c-base__00; font-size: 1.3rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.record__paper-publication a { color: $c-base__01; text-decoration: underline; text-decoration-color: $c-base__1; text-underline-offset: .2em; }
+.record__paper-publication a:hover, .record__paper-publication a:focus-visible { color: $c-accent__blue; text-decoration-color: currentColor; }
 .record .record__date { font-size: 1.5rem; white-space: nowrap; }
+.record__views, .article-views { color: $c-base__00; font-variant-numeric: tabular-nums; }
+.record__views[aria-busy='true'], .article-views[aria-busy='true'] { color: gray; }
+.record__context, .stack-record-context { margin-top: .4rem; color: $c-base__00; font-size: 1.2rem; line-height: 1.6; }
+.stack-flat { margin-top: 2.5rem; }
 .record__body .record__updated, .record__body .record__kind { font-size: 1.2rem; line-height: 1.6; color: $c-base__00; margin-top: .6rem; }
 .record__body .record__updated { color: $c-accent__blue; }
 .record-flat-title { @include fs--heading-2; margin-bottom: 2rem; }
@@ -88,6 +104,11 @@
 @media (max-width: 600px) {
   .c-archives__item.record { flex-direction: column; gap: .8rem; }
   .record .record__date { font-size: 1.3rem; }
+  .stack-toolbar { justify-content: flex-end; padding: .5rem 0; }
+  .stack-toolbar__count { margin-right: auto; }
+  .stack-toolbar .record-sort { margin-left: auto; max-width: 100%; }
+  .stack-toolbar .record-sort select { min-width: 0; }
+  .stack-sort-note { font-size: 1.25rem; }
   .record-filters { gap: 1.2rem; }
   .article-modified { display: block; margin-left: 0; }
   .article-reading .heading-permalink { opacity: 1; }

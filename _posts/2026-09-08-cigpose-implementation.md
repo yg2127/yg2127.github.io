@@ -5,6 +5,8 @@ description: "CIGPose-x의 CSPNeXt·GAU·CIM·HGNN을 실제 텐서 크기로 �
 date: 2026-09-08
 permalink: /2026/09/cigpose-implementation.html
 category: "Paper Review"
+paper_publication_at: "2026-03-10"
+paper_publication_source: "https://arxiv.org/abs/2603.09418"
 subcategory: "Pose Estimation / Graph Neural Network"
 tags: [deep-learning, cigpose, paper-review, pytorch, graph, pose-estimation]
 comments: true

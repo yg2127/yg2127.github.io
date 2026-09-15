@@ -5,6 +5,8 @@ description: "손으로 계산한 DWT에서 시작해 FFDP의 계수 조절, 검
 date: 2026-09-08
 permalink: /papers/ffdp/math-and-training/
 category: "Paper Review"
+paper_publication_at: "2026-06"
+paper_publication_source: "https://openaccess.thecvf.com/content/CVPR2026/html/Huang_Occluded_Human_Body_Capture_with_Frequency_Domain_Denoising_Prior_CVPR_2026_paper.html"
 subcategory: "Pose Estimation / Diffusion"
 tags: [deep-learning, ffdp, paper-review, pose-estimation, diffusion, wavelet, dwt, ddim]
 comments: true
