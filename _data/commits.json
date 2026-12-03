@@ -1,5 +1,11 @@
 [
   {
+    "line": "* bda7a57 feat: publish seven research posts and revise GCN and BYOL reviews"
+  },
+  {
+    "line": "* dfdb4d2 chore: update commits data"
+  },
+  {
     "line": "* 7090721 feat: enable live post views and Stack sorting"
   },
   {
@@ -88,11 +94,5 @@
   },
   {
     "line": "* fbacde8 feat: TabPFN 논문 리뷰 추가 (뉴로클 인턴 면접 과제)"
-  },
-  {
-    "line": "* a55afd6 chore: update commits data"
-  },
-  {
-    "line": "* ced2cfd feat: GCN·BYOL·CLIP 논문 리뷰 추가 (세미나 시리즈 완성)"
   }
 ]
