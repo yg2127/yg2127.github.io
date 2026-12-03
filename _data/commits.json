@@ -1,5 +1,11 @@
 [
   {
+    "line": "* 4f3655f feat: curate Stack topics and remove the CNN basics section"
+  },
+  {
+    "line": "* 3228b81 chore: update commits data"
+  },
+  {
     "line": "* bda7a57 feat: publish seven research posts and revise GCN and BYOL reviews"
   },
   {
@@ -88,11 +94,5 @@
   },
   {
     "line": "* bd8aaf2 fix: TabPFN 인코더 그림 정리 + 넓은 수식 가로 스크롤"
-  },
-  {
-    "line": "* 9f94992 chore: update commits data"
-  },
-  {
-    "line": "* fbacde8 feat: TabPFN 논문 리뷰 추가 (뉴로클 인턴 면접 과제)"
   }
 ]
