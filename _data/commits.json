@@ -1,5 +1,11 @@
 [
   {
+    "line": "* 7ec0725 content: remove 13 Git, SQL, Python and CNN basics posts"
+  },
+  {
+    "line": "* a2ff838 chore: update commits data"
+  },
+  {
     "line": "* 4f3655f feat: curate Stack topics and remove the CNN basics section"
   },
   {
@@ -88,11 +94,5 @@
   },
   {
     "line": "* b32182f fix: Stack 페이지 글 정렬을 발표·강의 순서대로"
-  },
-  {
-    "line": "* 3e6690d chore: update commits data"
-  },
-  {
-    "line": "* bd8aaf2 fix: TabPFN 인코더 그림 정리 + 넓은 수식 가로 스크롤"
   }
 ]
