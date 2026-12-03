@@ -8,7 +8,10 @@ layout: page
   <h1 class="c-archives__year">{{ page.title }}</h1>
   {% if page.description %}<p class="c-stack__intro">{{ page.description }}</p>{% endif %}
   {% assign posts = site.categories[page.category] %}
-  {% if posts %}
+  {% if page.exclude_series %}
+    {% assign posts = posts | where_exp: 'post', 'post.series != page.exclude_series' %}
+  {% endif %}
+  {% if posts.size > 0 %}
   <div class="record-toolbar stack-toolbar" data-stack-toolbar hidden>
     <span class="stack-toolbar__count">{{ posts.size }}편</span>
     <label class="record-sort" for="stack-sort">정렬:
